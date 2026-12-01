@@ -7,6 +7,7 @@ using HakureiReimu.HakureiReimuMod.PersistCard;
 using HakureiReimu.HakureiReimuMod.PersistCard.Extensions;
 using HakureiReimu.HakureiReimuMod.Powers;
 using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -14,7 +15,9 @@ using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.CardPools;
 using MegaCrit.Sts2.Core.Models.Cards;
+using MegaCrit.Sts2.Core.Models.Characters;
 using MegaCrit.Sts2.Core.Models.Monsters;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
@@ -359,6 +362,10 @@ namespace HakureiReimu.HakureiReimuMod.Core
                 {
                     break;
                 }
+                if (prop.HasFlag(ValueProp.FromArrow)&&!ArrowCmd.PlayerHasAnyArrows(Owner))
+                {
+                    break;
+                }
                 if (damage<=0) continue;
                 damage = Hook.ModifyDamage(RunState, CombatState, t, Owner.Creature, damage, prop, card,
                     null,ModifyDamageHookType.All, CardPreviewMode.Normal, out IEnumerable<AbstractModel> _);
@@ -593,6 +600,15 @@ namespace HakureiReimu.HakureiReimuMod.Core
 
         public int Special(CardModel card)
         {
+            try
+            {
+                if (card.Type!=CardType.Attack && Owner.Character is not Fool && card.Pool is FoolCardPool )
+                {
+                    return -5;
+                }
+            }
+            catch (Exception) {// ignored
+            }
             switch (card)
             {
                 case Reboot://重启
@@ -658,7 +674,7 @@ namespace HakureiReimu.HakureiReimuMod.Core
                 case Barricade://壁垒
                     return Owner.Creature.Block > 80 && !Owner.Creature.HasPower<BarricadePower>() ? 10 : 0;
             }
-
+            
             switch (card.Id.Entry)
             {
                 case "BUNDLE_OF_JOY"://新生之喜

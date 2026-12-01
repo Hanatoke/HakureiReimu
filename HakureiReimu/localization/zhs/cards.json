@@ -174,6 +174,7 @@
   "HAKUREIREIMU-YAKUYOKE_KIGAN.title":"祛除厄运之祈愿",
   "HAKUREIREIMU-YAKUYOKE_KIGAN.description":"[gold]消耗[/gold]1张手牌。\n如果是[purple]诅咒[/purple]，将其从卡组中[gold]移除[/gold]。",
   "HAKUREIREIMU-YAKUYOKE_KIGAN.selectionScreenPrompt":"消耗",
+  "HAKUREIREIMU-YAKUYOKE_KIGAN.tip":"如果[purple]诅咒[/purple]具有[gold]永恒[/gold]，则改为移除[gold]永恒[/gold]。",
   
   "HAKUREIREIMU-YOKAI_ASHIDOME_OMAMORI.sign":"御守",
   "HAKUREIREIMU-YOKAI_ASHIDOME_OMAMORI.title":"妖怪拘禁符",

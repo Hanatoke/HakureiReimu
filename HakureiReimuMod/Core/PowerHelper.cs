@@ -53,7 +53,8 @@ namespace HakureiReimu.HakureiReimuMod.Core
             typeof(SandpitPower),
             typeof(SwipePower),
             typeof(MinionPower),
-            typeof(BurrowedPower)
+            typeof(BurrowedPower),
+            typeof(ImpaledPower),
         ];
 
         public static HashSet<Type> Add(this HashSet<Type> a, HashSet<Type> b)

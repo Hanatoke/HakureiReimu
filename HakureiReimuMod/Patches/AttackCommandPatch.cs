@@ -1,7 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using System.Reflection.Emit;
 using BaseLib.Utils.Patching;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;
@@ -17,7 +16,7 @@ namespace HakureiReimu.HakureiReimuMod.Patches
         {
             List<Creature> ModifyAttackTargets(List<Creature> origin,AttackCommand command);
         }
-        [HarmonyPatch(typeof(AttackCommand),nameof(AttackCommand.Execute))]
+        [HarmonyPatch(typeof(AttackCommand),"ExecuteInternal")]
         [HarmonyPatch(MethodType.Async)]
         static class ModifyAttackTargetsPatch
         {

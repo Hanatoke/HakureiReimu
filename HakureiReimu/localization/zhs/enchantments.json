@@ -5,6 +5,10 @@
   "HAKUREIREIMU-LIGHT.description": "你第一次抽到这张牌时，获得{Amount:energyIcons()}。",
   "HAKUREIREIMU-LIGHT.extraCardText": "抽到时获得{Amount:energyIcons()}。",
   
+  "HAKUREIREIMU-PURIFY.title": "净化",
+  "HAKUREIREIMU-PURIFY.description": "不再[purple]永恒[/purple]。",
+  "HAKUREIREIMU-PURIFY.extraCardText": "不再[purple]永恒[/purple]。",
+  
   
   "HAKUREIREIMU-PlaceHolder.title": "迅速",
   "HAKUREIREIMU-PlaceHolder.description": "你第一次打出这张牌时，抽[blue]{Amount}[/blue]张牌。",

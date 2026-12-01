@@ -4,6 +4,10 @@
   "HAKUREIREIMU-LIGHT.title": "Light",
   "HAKUREIREIMU-LIGHT.description": "The first time you draw this card, gain {Amount:energyIcons()}.",
   "HAKUREIREIMU-LIGHT.extraCardText": "Gain {Amount:energyIcons()} when Drawn.",
+
+  "HAKUREIREIMU-PURIFY.title": "Purify",
+  "HAKUREIREIMU-PURIFY.description": "No [purple]Eternal[/purple].",
+  "HAKUREIREIMU-PURIFY.extraCardText": "No [purple]Eternal[/purple].",
   
   
   "HAKUREIREIMU-PlaceHolder.title": "迅速",
